@@ -1,0 +1,44 @@
+name: flutter_application_1
+description: "A new Flutter project."
+publish_to: "none"
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.10.4 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 🌐 Networking
+  http: ^1.2.0
+
+  # 📝 UI
+  flutter_markdown: ^0.7.3
+
+  # 🔗 Open URLs (FIX for your error)
+  url_launcher: ^6.2.5
+
+  # 🗺️ Maps
+  google_maps_flutter: ^2.5.0
+
+  # 🔥 Firebase
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.0
+  cloud_firestore: ^5.4.0
+
+  # 💾 Local storage
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logo(1).jpeg
