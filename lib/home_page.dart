@@ -10,6 +10,7 @@ import 'login_page.dart';
 import 'rating_service.dart';
 import 'weather_service.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'safety_center_page.dart';
 // ─────────────────────────────────────────────
 //  Theme Notifier — global dark/light mode
 // ─────────────────────────────────────────────
@@ -987,17 +988,30 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin<HomeP
     ];
     return Container(
       decoration: BoxDecoration(color: const Color(0xFF060B16), border: Border(top: BorderSide(color: Colors.white.withOpacity(0.08)))),
-      child: SafeArea(top: false, child: Row(children: List.generate(4, (i) {
-        final selected = _navIndex == i && _viewingTrip == null;
-        return Expanded(child: GestureDetector(
-          onTap: () => setState(() { _viewingTrip = null; _navIndex = i; }),
-          child: Container(padding: const EdgeInsets.symmetric(vertical: 10), child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(items[i]["icon"] as IconData, color: selected ? brand : Colors.white38, size: 22),
+      child: SafeArea(top: false, child: Row(children: [
+        // existing nav items
+        ...List.generate(items.length, (i) {
+          final selected = _navIndex == i && _viewingTrip == null;
+          return Expanded(child: GestureDetector(
+            onTap: () => setState(() { _viewingTrip = null; _navIndex = i; }),
+            child: Container(padding: const EdgeInsets.symmetric(vertical: 10), child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Icon(items[i]["icon"] as IconData, color: selected ? brand : Colors.white38, size: 22),
+              const SizedBox(height: 3),
+              Text(items[i]["label"] as String, style: TextStyle(color: selected ? brand : Colors.white38, fontSize: 10, fontWeight: selected ? FontWeight.w600 : FontWeight.w400)),
+            ])),
+          ));
+        }),
+
+        // Safety Center quick access button (does not change _navIndex)
+        Container(width: 74, alignment: Alignment.center, child: GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyCenterPage())),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.shield_outlined, color: Colors.white38, size: 22),
             const SizedBox(height: 3),
-            Text(items[i]["label"] as String, style: TextStyle(color: selected ? brand : Colors.white38, fontSize: 10, fontWeight: selected ? FontWeight.w600 : FontWeight.w400)),
-          ])),
-        ));
-      }))),
+            Text('Safety', style: TextStyle(color: Colors.white38, fontSize: 10))
+          ]),
+        )),
+      ])),
     );
   }
 
@@ -1038,6 +1052,16 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin<HomeP
         const SizedBox(height: 8),
         item(Icons.explore_outlined, "Discover", 0),
         item(Icons.auto_awesome_outlined, "AI Planner", 1),
+
+        // Safety Center — opens a separate page
+        InkWell(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyCenterPage())),
+          borderRadius: BorderRadius.circular(12),
+          child: Container(margin: const EdgeInsets.symmetric(vertical: 3), padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+            decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(12)),
+            child: Row(children: [Icon(Icons.shield_outlined, size: 19, color: t.subtext), const SizedBox(width: 10), Text("Safety Center", style: TextStyle(color: t.subtext, fontWeight: FontWeight.w400, fontSize: 14))])),
+        ),
+
         item(Icons.map_outlined, "My Trips", 2),
         item(Icons.person_outline, "Profile", 3),
         const Spacer(),

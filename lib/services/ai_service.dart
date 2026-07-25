@@ -7,9 +7,8 @@ class ChatTurn {
   const ChatTurn({required this.role, required this.content});
   Map<String, String> toJson() => {"role": role, "content": content};
 }
-
 class AIService {
-  static const String _workerUrl = "https://pragelan.pragelan08.workers.dev";
+  static const String _workerUrl = "https://pragelan.pragelan08.workers.dev/";
 
   static const String _systemPrompt = """ 
 You are TripSage AI, a world-class travel assistant.
@@ -38,7 +37,6 @@ CRITICAL INSTRUCTIONS FOR MAPS & DIRECTIONS:
         "max_tokens": 2000,
       }),
     );
-
     if (response.statusCode != 200) {
       throw Exception("Error: ${response.body}");
     }

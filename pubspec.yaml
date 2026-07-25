@@ -30,6 +30,7 @@ dependencies:
 
   # 💾 Local storage
   shared_preferences: ^2.2.3
+  qr_flutter: ^4.0.0
 
 dev_dependencies:
   flutter_test:
