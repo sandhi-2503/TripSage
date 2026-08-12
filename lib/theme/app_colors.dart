@@ -1,25 +1,45 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // ===========================
-  // Main Background Colors
-  // ===========================
+  // ==========================================================
+  // Background Colors
+  // ==========================================================
 
   static const Color background = Color(0xFF07111F);
   static const Color scaffold = Color(0xFF08111E);
   static const Color sidebar = Color(0xFF0B1525);
+
   static const Color card = Color(0xFF162235);
 
-  // ===========================
+  static const Color surface = Color(0xFF111C2D);
+  static const Color surfaceLight = Color(0xFF1A2638);
+
+  // ==========================================================
   // Primary Colors
-  // ===========================
+  // ==========================================================
 
   static const Color primary = Color(0xFF00D4FF);
   static const Color secondary = Color(0xFF00E5B0);
 
-  // ===========================
+  static const Color teal = Color(0xFF00C2A8);
+
+  // ==========================================================
+  // Status Colors
+  // ==========================================================
+
+  static const Color green = Color(0xFF22C55E);
+  static const Color safeGreen = Color(0xFF1ED760);
+
+  static const Color red = Color(0xFFEF4444);
+
+  static const Color blue = Color(0xFF3B82F6);
+  static const Color purple = Color(0xFFA855F7);
+  static const Color orange = Color(0xFFFF8A00);
+  static const Color cyan = Color(0xFF00BCD4);
+
+  // ==========================================================
   // Text Colors
-  // ===========================
+  // ==========================================================
 
   static const Color white = Colors.white;
 
@@ -29,17 +49,17 @@ class AppColors {
 
   static const Color hint = Color(0xFF6B7280);
 
-  // ===========================
+  // ==========================================================
   // Borders
-  // ===========================
+  // ==========================================================
 
   static const Color border = Color(0xFF223248);
 
   static const Color divider = Color(0xFF27384C);
 
-  // ===========================
+  // ==========================================================
   // Emergency Colors
-  // ===========================
+  // ==========================================================
 
   static const Color emergencyRed = Color(0xFFFF365D);
 
@@ -47,23 +67,9 @@ class AppColors {
 
   static const Color emergencyLight = Color(0xFFFF5B78);
 
-  // ===========================
-  // Safety Status Colors
-  // ===========================
-
-  static const Color safeGreen = Color(0xFF1ED760);
-
-  static const Color blue = Color(0xFF3B82F6);
-
-  static const Color purple = Color(0xFFA855F7);
-
-  static const Color orange = Color(0xFFFF8A00);
-
-  static const Color cyan = Color(0xFF00BCD4);
-
-  // ===========================
-  // Card Icon Backgrounds
-  // ===========================
+  // ==========================================================
+  // Card Colors
+  // ==========================================================
 
   static const Color greenCard = Color(0xFF1ECF75);
 
@@ -77,9 +83,9 @@ class AppColors {
 
   static const Color tealCard = Color(0xFF00BCD4);
 
-  // ===========================
-  // Gradient Colors
-  // ===========================
+  // ==========================================================
+  // Gradients
+  // ==========================================================
 
   static const LinearGradient backgroundGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -143,38 +149,38 @@ class AppColors {
     ],
   );
 
-  // ===========================
+  // ==========================================================
   // Shadows
-  // ===========================
+  // ==========================================================
 
-  static List<BoxShadow> cardShadow = [
+  static final List<BoxShadow> cardShadow = [
     BoxShadow(
-      color: Colors.black.withOpacity(.30),
+      color: Colors.black.withValues(alpha: 0.30),
       blurRadius: 15,
       spreadRadius: 1,
       offset: const Offset(0, 8),
     ),
   ];
 
-  static List<BoxShadow> glowRed = [
+  static final List<BoxShadow> glowRed = [
     BoxShadow(
-      color: emergencyRed.withOpacity(.55),
+      color: emergencyRed.withValues(alpha: 0.55),
       blurRadius: 25,
       spreadRadius: 2,
     ),
   ];
 
-  static List<BoxShadow> glowBlue = [
+  static final List<BoxShadow> glowBlue = [
     BoxShadow(
-      color: primary.withOpacity(.45),
+      color: primary.withValues(alpha: 0.45),
       blurRadius: 18,
       spreadRadius: 2,
     ),
   ];
 
-  static List<BoxShadow> glowGreen = [
+  static final List<BoxShadow> glowGreen = [
     BoxShadow(
-      color: safeGreen.withOpacity(.45),
+      color: safeGreen.withValues(alpha: 0.45),
       blurRadius: 18,
       spreadRadius: 2,
     ),

@@ -10,7 +10,7 @@ import 'login_page.dart';
 import 'rating_service.dart';
 import 'weather_service.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'safety_center_page.dart';
+import 'pages/safety/safety_center_page.dart';
 // ─────────────────────────────────────────────
 //  Theme Notifier — global dark/light mode
 // ─────────────────────────────────────────────

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../../models/incident_model.dart';
 import '../../services/incident_service.dart';
 import '../../services/location_service.dart';
-import '../../utils/app_colors.dart';
+import '../../theme/app_colors.dart';
+import '../../widgets/icon_badge.dart';
 
 class IncidentReportPage extends StatefulWidget {
   const IncidentReportPage({super.key});

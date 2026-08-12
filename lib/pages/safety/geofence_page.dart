@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../models/location_model.dart';
 import '../../services/geofence_service.dart';
-import '../../utils/app_colors.dart';
+import '../../theme/app_colors.dart';
+import '../../widgets/icon_badge.dart';
 
 class GeofencePage extends StatefulWidget {
   const GeofencePage({super.key});

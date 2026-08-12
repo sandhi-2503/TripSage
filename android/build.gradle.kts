@@ -1,4 +1,4 @@
-buildscript {
+buildscript{
     repositories {
         google()
         mavenCentral()
@@ -15,8 +15,8 @@ allprojects {
     }
 }
 
-// Redirect root and subproject build directories to a common parent
-rootProject.buildDir = rootProject.file("../../build")
+// Redirect root and subproject build directories to the Flutter module build folder
+rootProject.buildDir = rootProject.file("../build")
 
 subprojects {
     project.buildDir = File(rootProject.buildDir, project.name)

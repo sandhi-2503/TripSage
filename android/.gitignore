@@ -1,14 +1,80 @@
-gradle-wrapper.jar
-/.gradle
-/captures/
-/gradlew
-/gradlew.bat
-/local.properties
-GeneratedPluginRegistrant.java
+# =========================================================
+# Flutter / Dart
+# =========================================================
+
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Flutter generated files
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# =========================================================
+# Android / Gradle
+# =========================================================
+
+.gradle/
+captures/
+local.properties
+
+# Gradle generated files
+*.class
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Native build files
 .cxx/
 
-# Remember to never publicly share your keystore.
-# See https://flutter.dev/to/reference-keystore
+# Generated Android files
+GeneratedPluginRegistrant.java
+
+# =========================================================
+# Android Signing / Keystore
+# =========================================================
+
 key.properties
 **/*.keystore
 **/*.jks
+
+# =========================================================
+# Environment / Secret Files
+# =========================================================
+
+.env
+.env.*
+!.env.example
+
+# =========================================================
+# iOS
+# =========================================================
+
+Pods/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# =========================================================
+# macOS
+# =========================================================
+
+.DS_Store
+
+# =========================================================
+# Windows
+# =========================================================
+
+Thumbs.db
+Desktop.ini
+
+# =========================================================
+# VS Code
+# =========================================================
+
+.vscode/

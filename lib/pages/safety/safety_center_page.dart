@@ -1,4 +1,7 @@
+// ignore_for_file: unused_import, strict_top_level_inference
+
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/pages/guardian_setup_page.dart';
 
 import 'emergency_contact_page.dart';
 import 'emergency_sos_page.dart';
@@ -6,8 +9,7 @@ import 'live_tracking_page.dart';
 import 'geofence_page.dart';
 import 'incident_report_page.dart';
 import 'emergency_dashboard_page.dart';
-
-class SafetyCenterPage extends StatefulWidget {
+import 'guardian_home_page.dart';class SafetyCenterPage extends StatefulWidget {
   const SafetyCenterPage({super.key});
 
   @override
@@ -81,7 +83,7 @@ class _SafetyCenterPageState extends State<SafetyCenterPage> {
           children: [
 
             // SOS Banner
-            _buildSOSBanner(),
+           _buildSOSBanner(isMobile),
 
             const SizedBox(height: 30),
 
@@ -124,7 +126,8 @@ class _SafetyCenterPageState extends State<SafetyCenterPage> {
                 color: const Color(0xFF111C2D),
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
 
                   const Icon(
@@ -133,10 +136,11 @@ class _SafetyCenterPageState extends State<SafetyCenterPage> {
                   ),
 
                   const SizedBox(width: 12),
-
-                  const Expanded(
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       "Always share your live location with your family while travelling.",
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 15,
@@ -164,7 +168,7 @@ class _SafetyCenterPageState extends State<SafetyCenterPage> {
     );
   }
 
-  Widget _buildSOSBanner() {
+  Widget _buildSOSBanner(bool isMobile) {
   return Container(
     width: double.infinity,
     padding: const EdgeInsets.all(22),
@@ -177,59 +181,53 @@ class _SafetyCenterPageState extends State<SafetyCenterPage> {
         ],
       ),
       border: Border.all(
-        color: Colors.redAccent.withOpacity(0.4),
+        color: Colors.redAccent.withValues(alpha: 0.4),
       ),
     ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-
-        // SOS Circle
-        Container(
-          width: 95,
-          height: 95,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.red.shade900,
-          ),
-          child: Center(
-            child: Container(
-              width: 70,
-              height: 70,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.redAccent,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.redAccent.withOpacity(0.6),
-                    blurRadius: 18,
-                  )
-                ],
-              ),
-              child: const Center(
-                child: Text(
-                  "SOS",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 26,
+    child: isMobile
+        ? Column(
+            children: [
+              // SOS Circle
+              Container(
+                width: 95,
+                height: 95,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.red.shade900,
+                ),
+                child: Center(
+                  child: Container(
+                    width: 70,
+                    height: 70,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.redAccent,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.redAccent.withValues(alpha: 0.6),
+                          blurRadius: 18,
+                        ),
+                      ],
+                    ),
+                    child: const Center(
+                      child: Text(
+                        "SOS",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 26,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
 
-        const SizedBox(width: 25),
+              const SizedBox(height: 20),
 
-        // Text
-        const Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-
-              Text(
+              const Text(
                 "In Emergency?",
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 28,
@@ -237,76 +235,174 @@ class _SafetyCenterPageState extends State<SafetyCenterPage> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
 
-              Text(
+              const Text(
                 "Get help instantly by calling your emergency contacts and sharing your live location.",
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 15,
                   height: 1.6,
                 ),
               ),
+
+              const SizedBox(height: 25),
+
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.redAccent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const EmergencySOSPage(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.call, color: Colors.white),
+                  label: const Text(
+                    "EMERGENCY SOS",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              const Text(
+                "Press and hold for 3 seconds",
+                style: TextStyle(
+                  color: Colors.white54,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // SOS Circle
+              Container(
+                width: 95,
+                height: 95,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.red.shade900,
+                ),
+                child: Center(
+                  child: Container(
+                    width: 70,
+                    height: 70,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.redAccent,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.redAccent.withValues(alpha: 0.6),
+                          blurRadius: 18,
+                        ),
+                      ],
+                    ),
+                    child: const Center(
+                      child: Text(
+                        "SOS",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 26,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(width: 25),
+
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "In Emergency?",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      "Get help instantly by calling your emergency contacts and sharing your live location.",
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 15,
+                        height: 1.6,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(width: 20),
+
+              Column(
+                children: [
+                  SizedBox(
+                    width: 220,
+                    height: 55,
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.redAccent,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const EmergencySOSPage(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.call, color: Colors.white),
+                      label: const Text(
+                        "EMERGENCY SOS",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    "Press and hold for 3 seconds",
+                    style: TextStyle(
+                      color: Colors.white54,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
-        ),
-
-        const SizedBox(width: 20),
-
-        Column(
-          children: [
-
-            SizedBox(
-              width: 220,
-              height: 55,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.redAccent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const EmergencySOSPage(),
-                    ),
-                  );
-                },
-                icon: const Icon(
-                  Icons.call,
-                  color: Colors.white,
-                ),
-                label: const Text(
-                  "EMERGENCY SOS",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            const Text(
-              "Press and hold for 3 seconds",
-              style: TextStyle(
-                color: Colors.white54,
-                fontSize: 12,
-              ),
-            ),
-          ],
-        ),
-      ],
-    ),
   );
 }
 
-  Widget _buildSOSBanner() {
-    return const SizedBox();
-  }
+  
 Widget _buildSafetyTools(bool mobile) {
   final tools = [
     {
@@ -351,6 +447,12 @@ Widget _buildSafetyTools(bool mobile) {
       "color": const Color(0xFF06B6D4),
       "page": const EmergencyDashboardPage(),
     },
+    {
+  "title": "Guardian Mode",
+  "subtitle": "Connect a trusted guardian to monitor your trip.",
+  "icon": Icons.shield_moon,
+  "color": const Color(0xFF14B8A6),
+"page": const GuardianHomePage(),},
   ];
 
   return GridView.builder(
@@ -445,9 +547,6 @@ Widget _buildSafetyTools(bool mobile) {
     },
   );
 }
-  Widget _buildSafetyTools(bool mobile) {
-    return const SizedBox();
-  }
 
   Widget _buildSafetyStatus(bool mobile) {
   return GridView.count(
@@ -526,7 +625,7 @@ Widget _statusCard({
           width: 60,
           height: 60,
           decoration: BoxDecoration(
-            color: color.withOpacity(.15),
+            color: color.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(15),
           ),
           child: Icon(
@@ -568,9 +667,10 @@ Widget _statusCard({
       ],
     ),
   );
-}-
+}
 
-  Widget _buildSafetyStatus(bool mobile) {
-    return const SizedBox();
-  }
+}
+
+class GuardianHomePage {
+  const GuardianHomePage();
 }

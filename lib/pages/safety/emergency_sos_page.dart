@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../services/sos_service.dart';
-import '../../utils/app_colors.dart';
+import '../../theme/app_colors.dart';
 
-class EmergencySosPage extends StatefulWidget {
-  const EmergencySosPage({super.key});
+class EmergencySOSPage extends StatefulWidget {
+  const EmergencySOSPage({super.key});
 
   @override
-  State<EmergencySosPage> createState() => _EmergencySosPageState();
+  State<EmergencySOSPage> createState() => _EmergencySOSPageState();
 }
 
-class _EmergencySosPageState extends State<EmergencySosPage> {
+class _EmergencySOSPageState extends State<EmergencySOSPage> {
   final SosService _sosService = SosService();
   bool _sending = false;
   double _holdProgress = 0;

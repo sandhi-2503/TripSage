@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../models/emergency_contact_model.dart';
 import '../../services/emergency_contact_service.dart';
-import '../../utils/app_colors.dart';
+import '../../theme/app_colors.dart';
+import '../../widgets/icon_badge.dart';
 
 class EmergencyContactPage extends StatefulWidget {
   const EmergencyContactPage({super.key});
